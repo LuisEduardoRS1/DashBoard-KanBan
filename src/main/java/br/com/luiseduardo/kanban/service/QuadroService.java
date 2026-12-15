@@ -17,7 +17,9 @@ public class QuadroService {
 
     @Autowired
     QuadroRepository quadroRepository;
+    @Autowired
     ColunaRepository colunaRepository;
+    @Autowired
     CartaoRepository cartaoRepository;
 
     public List<Quadro> listarQuadros() {
@@ -25,7 +27,8 @@ public class QuadroService {
     }
 
     public Quadro buscarPorId(Long id){
-        return quadroRepository.findById(id).orElseThrow();
+        Quadro quadro = quadroRepository.findById(id).orElseThrow();
+        return quadro;
     }
 
     public Quadro salvarQuadro(Quadro quadro) {

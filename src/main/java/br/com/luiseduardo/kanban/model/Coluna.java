@@ -2,6 +2,8 @@ package br.com.luiseduardo.kanban.model;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -21,6 +23,7 @@ public class Coluna {
 
     @ManyToOne
     @JoinColumn(name = "quadro_id")
+    @JsonIgnore 
     private Quadro quadro;
 
     @OneToMany(mappedBy = "coluna")
@@ -30,6 +33,9 @@ public class Coluna {
         this.nome = nome;
         this.quadro = quadro;
         this.cartoes = cartoes;
+    }
+
+    public Coluna(){
     }
 
     public long getId() {

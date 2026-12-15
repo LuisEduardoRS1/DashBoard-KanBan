@@ -25,6 +25,9 @@ public class Quadro {
         this.colunas = colunas;
     }
 
+    public Quadro(){
+    }
+
     public long getId() {
         return id;
     }

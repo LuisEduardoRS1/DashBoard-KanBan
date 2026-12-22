@@ -27,6 +27,10 @@ public class UsuarioService {
         return usuarioRepository.findById(id).orElseThrow();
     }
 
+    public Usuario buscarPorEmail(String email){
+        return usuarioRepository.findByEmailIgnoreCase(email).orElseThrow();
+    }
+
     public Usuario cadastrarUsuario(Usuario usuario){
         usuario.setSenha(criptografaSenha(usuario.getSenha()));
         return usuarioRepository.save(usuario);
@@ -38,6 +42,20 @@ public class UsuarioService {
         usuario.setEmail(usuario.getEmail());
 
         return usuarioRepository.save(usuario);
+    }
+
+    public Usuario autenticar(String email, String senha){
+        Usuario usuario = usuarioRepository.findByEmailIgnoreCase(email).orElseThrow();
+
+        if (usuario == null) {
+            return null;
+        }
+
+        if(!BCrypt.checkpw(senha, usuario.getSenha())){
+            return null;
+        }
+
+        return usuario;
     }
 
     @Transactional

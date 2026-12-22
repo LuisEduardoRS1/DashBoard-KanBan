@@ -47,7 +47,7 @@ public class QuadroService {
     }
 
     public Quadro atualizarQuadro(Long id, Quadro quadro) {
-        Quadro quadroExistente = quadroRepository.findById(id).orElseThrow();
+        Quadro quadroExistente = buscarPorId(id);
 
         quadroExistente.setNome(quadro.getNome());
 
@@ -83,6 +83,15 @@ public class QuadroService {
     }
 
     public void deletarQuadro(Long id){
-        quadroRepository.deleteById(id);
+        Quadro quadro = buscarPorId(id);
+
+        for(Coluna coluna : quadro.getColunas()){
+            for(Cartao cartao : coluna.getCartoes()){
+                cartaoRepository.delete(cartao);
+            }
+            colunaRepository.delete(coluna);
+        }
+
+        quadroRepository.delete(quadro);
     }
 }
